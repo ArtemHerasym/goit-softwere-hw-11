@@ -2,7 +2,7 @@ from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
 
 DATABASE_URL = (
-    "postgresql+psycopg2://postgres:567234@localhost:5432/contacts_db"
+    "postgresql://postgres:contacts_password@localhost:5433/contacts"
 )
 
 
