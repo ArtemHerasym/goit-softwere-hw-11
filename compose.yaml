@@ -4,13 +4,20 @@ services:
     container_name: contacts-database
     restart: unless-stopped
     environment:
-      POSTGRES_DB: contacts
-      POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: contacts_password
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
     ports:
       - "127.0.0.1:5433:5432"
     volumes:
       - contacts_postgres_data:/var/lib/postgresql/data
+
+  redis:
+    image: redis:alpine
+    container_name: contacts-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
 
 volumes:
   contacts_postgres_data:

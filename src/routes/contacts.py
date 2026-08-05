@@ -1,6 +1,5 @@
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, Request
 from sqlalchemy.orm import Session
-from sqlalchemy.sql.functions import current_user
 from starlette import status
 
 from src.database.db import get_db
@@ -8,14 +7,20 @@ from src.schemas import Contact as ContactSchema
 from src.repository import contacts as repository_contacts
 from src.database.models import User
 from src.services.auth import auth_service
-
+from src.conf.limiter import limiter
 router = APIRouter(
     prefix="/contacts",
     tags=["contacts"],
 )
 
 @router.post("/")
-def create_contact(contact: ContactSchema, db: Session = Depends(get_db), current_user: User = Depends(auth_service.get_current_user)):
+@limiter.limit("5/minute")
+def create_contact(
+    request: Request,
+    contact: ContactSchema,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(auth_service.get_current_user),
+):
     return repository_contacts.create_contact(contact, db, current_user)
 
 @router.get("/")
